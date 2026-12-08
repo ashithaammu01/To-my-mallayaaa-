@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Garden of Little Reminders 🌷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,300..500&family=Playfair+Display:ital,wght@0,400..600;1,400..500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream: #FAF6F0;
+      --cream-dark: #F2EBE0;
+      --sage: #8FA38A;
+      --sage-dark: #6D8268;
+      --sage-light: #DCE5D9;
+      --blush: #E8C5C3;
+      --blush-dark: #D4A3A0;
+      --blush-light: #F7E9E8;
+      --ink: #3D3A36;
+      --ink-muted: #706B63;
+      --paper: #FFFDF9;
+      --shadow: 0 12px 32px rgba(61, 58, 54, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+    }
+
+    /* Falling Petals Canvas */
+    #petal-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Floating Music Toggle */
+    .music-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+      background: var(--paper);
+      border: 1px solid var(--sage-light);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .music-toggle:hover {
+      background: var(--blush-light);
+      border-color: var(--blush);
+      transform: translateY(-2px);
+    }
+
+    .music-toggle.playing {
+      background: var(--sage-light);
+      border-color: var(--sage);
+    }
+
+    /* Welcome Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(circle at 50% 40%, var(--blush-light) 0%, var(--cream) 70%);
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 50px;
+      background: var(--paper);
+      border: 1px solid var(--blush);
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      color: var(--ink);
+      line-height: 1.15;
+      max-width: 750px;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-primary {
+      background: var(--sage-dark);
+      color: #fff;
+      border: none;
+      padding: 15px 34px;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(109, 130, 104, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 6rem;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    main.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid rgba(143, 163, 138, 0.2);
+    }
+
+    section:last-child {
+      border-bottom: none;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header span {
+      display: block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--sage-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      color: var(--ink);
+    }
+
+    .section-header p {
+      color: var(--ink-muted);
+      max-width: 540px;
+      margin: 0.75rem auto 0;
+      font-size: 0.98rem;
+    }
+
+    /* 2. Memory Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .polaroid {
+      background: var(--paper);
+      padding: 14px 14px 36px;
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,0.04);
+      transition: transform 0.4s ease;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.2deg); }
+    .polaroid:nth-child(3) { transform: rotate(-0.8deg); }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-6px);
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+      background: var(--cream-dark);
+    }
+
+    .polaroid-caption {
+      margin-top: 14px;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 3. Five Little Letters */
+    .envelopes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .envelope-card {
+      background: var(--paper);
+      border: 1px solid var(--blush);
+      border-radius: 12px;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-4px);
+      background: var(--blush-light);
+    }
+
+    .envelope-card.opened {
+      border-color: var(--sage);
+      background: #F6F9F5;
+    }
+
+    .envelope-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .envelope-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .envelope-status {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Letter Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(61, 58, 54, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .letter-paper {
+      background: var(--paper);
+      max-width: 580px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2.5rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--blush);
+      position: relative;
+      animation: fadeUp 0.35s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .letter-paper h3 {
+      font-size: 1.7rem;
+      color: var(--sage-dark);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px dashed var(--blush);
+    }
+
+    .letter-body {
+      white-space: pre-line;
+      font-size: 1.02rem;
+      color: var(--ink);
+      line-height: 1.85;
+    }
+
+    /* 4. The Reminder Jar */
+    .jar-container {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .jar-visual {
+      width: 150px;
+      height: 190px;
+      margin: 0 auto 1.5rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(220,229,217,0.45) 100%);
+      border: 2px solid var(--sage);
+      border-radius: 28px 28px 40px 40px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .jar-visual::before {
+      content: '';
+      position: absolute;
+      top: -14px;
+      width: 96px;
+      height: 14px;
+      background: var(--blush-dark);
+      border-radius: 6px;
+    }
+
+    .jar-visual:hover {
+      transform: scale(1.04) rotate(-2deg);
+    }
+
+    .jar-label {
+      background: var(--paper);
+      padding: 6px 14px;
+      border: 1px solid var(--blush);
+      border-radius: 4px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .jar-count {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--sage-dark);
+    }
+
+    .reminder-slip {
+      margin-top: 1.5rem;
+      background: var(--paper);
+      border-left: 4px solid var(--blush-dark);
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--ink);
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .past-reminders {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      text-align: left;
+    }
+
+    .past-item {
+      background: rgba(255, 253, 249, 0.7);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      border: 1px solid rgba(143, 163, 138, 0.25);
+    }
+
+    /* 5. Voice Note */
+    .voice-card {
+      background: var(--paper);
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 2.2rem;
+      border-radius: 16px;
+      border: 1px solid var(--sage-light);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .voice-card audio {
+      width: 100%;
+      margin-top: 1.2rem;
+      border-radius: 30px;
+      outline: none;
+    }
+
+    /* 6. Friendship Promise */
+    .promise-box {
+      background: linear-gradient(135deg, var(--paper) 0%, var(--blush-light) 100%);
+      padding: 3rem 2rem;
+      border-radius: 16px;
+      border: 1px solid var(--blush);
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+
+    .promise-box p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      color: var(--ink);
+    }
+
+    .deal-btn {
+      background: var(--blush-dark);
+      color: #fff;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .deal-btn:hover {
+      background: var(--sage-dark);
+      transform: scale(1.03);
+    }
+
+    .deal-btn.sealed {
+      background: var(--sage-dark);
+      cursor: default;
+    }
+
+    /* 7. Scratch Card */
+    .scratch-wrapper {
+      max-width: 360px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .scratch-container {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--sage-light);
+      user-select: none;
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .scratch-secret h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--sage-dark);
+    }
+
+    .scratch-secret p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+
+    .map-link {
+      display: inline-block;
+      background: var(--sage-dark);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      transition: background 0.3s ease;
+    }
+
+    .map-link:hover {
+      background: var(--ink);
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    /* 8. Final Birthday Message */
+    .final-message {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      background: var(--paper);
+      border-radius: 20px;
+      border: 1px solid var(--sage-light);
+      box-shadow: var(--shadow);
+    }
+
+    .final-message h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+      color: var(--sage-dark);
+    }
+
+    .final-message p {
+      font-size: 1.05rem;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+
+    .signature {
+      margin-top: 2rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--blush-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Falling Petals -->
+  <canvas id="petal-canvas"></canvas>
+
+  <!-- Birthday Melody Toggle Button -->
+  <button id="music-btn" class="music-toggle" aria-label="Toggle birthday melody">
+    <span id="music-icon">🎵</span>
+    <span id="music-text">Play Birthday Melody</span>
+  </button>
+
+  <!-- 1. Welcome Page -->
+  <header class="hero" id="welcome">
+    <span class="hero-badge">For Mallaya • Happy Birthday</span>
+    <h1>A Garden of Little Reminders 🌷</h1>
+    <p>A quiet little corner planted with memories, letters for different days, and a few small surprises made just for you.</p>
+    <button id="enter-btn" class="btn-primary">Enter My Little Garden</button>
+  </header>
+
+  <!-- Garden Content -->
+  <main id="garden-content">
+
+    <!-- 2. Memory Gallery -->
+    <section id="memories">
+      <div class="section-header">
+        <span>Snapshots in Bloom</span>
+        <h2>Moments I Keep Close</h2>
+        <p>A few frames that always bring back the warmth of the day they were taken.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="polaroid">
+          <img src="photo-1.jpg" alt="Memory 1" />
+          <p class="polaroid-caption">Where laughter came easy</p>
+        </div>
+        <div class="polaroid">
+          <img src="photo-2.jpg" alt="Memory 2" />
+          <p class="polaroid-caption">Golden light & good company</p>
+        </div>
+        <div class="polaroid">
+          <img src="photo-3.jpg" alt="Memory 3" />
+          <p class="polaroid-caption">One of my favourite days with you</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Five Little Letters -->
+    <section id="letters">
+      <div class="section-header">
+        <span>Open Whenever You Need</span>
+        <h2>Five Little Letters</h2>
+        <p>Click an envelope to read what’s inside. They will stay right here whenever you want to revisit them.</p>
+      </div>
+      <div class="envelopes-grid" id="envelopes-container"></div>
+    </section>
+
+    <!-- 4. The Reminder Jar -->
+    <section id="reminder-jar">
+      <div class="section-header">
+        <span>Ten Notes Tucked Away</span>
+        <h2>The Reminder Jar 🫙</h2>
+        <p>Tap the jar to pull out a little reminder. Each note appears only once on this device, saved just for you.</p>
+      </div>
+      <div class="jar-container">
+        <div class="jar-visual" id="jar-btn" role="button" tabindex="0" aria-label="Pull a reminder from the jar">
+          <div class="jar-label">Open Me</div>
+          <div class="jar-count" id="jar-count">10 reminders left</div>
+        </div>
+        <div class="reminder-slip" id="active-reminder">
+          Tap the jar above to pick your first reminder...
+        </div>
+        <div class="past-reminders" id="past-reminders"></div>
+      </div>
+    </section>
+
+    <!-- 5. A Voice Note -->
+    <section id="voice-note">
+      <div class="section-header">
+        <span>A Familiar Voice</span>
+        <h2>Something Spoken, Not Written 🎙️</h2>
+        <p>Find a quiet minute, press play, and listen.</p>
+      </div>
+      <div class="voice-card">
+        <p class="serif" style="font-size: 1.2rem; color: var(--sage-dark);">For Mallaya, on your birthday</p>
+        <audio controls preload="metadata">
+          <source src="voice-note.m4a" type="audio/mp4" />
+          <source src="voice-note.m4a" type="audio/x-m4a" />
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+    </section>
+
+    <!-- 6. A Friendship Promise -->
+    <section id="promise">
+      <div class="section-header">
+        <span>Through Every Season</span>
+        <h2>A Friendship Promise 🤝</h2>
+      </div>
+      <div class="promise-box">
+        <p>
+          “No matter how busy life gets, how far apart we are, or how chaotic the world feels—I promise to always be in your corner, to celebrate your smallest wins, to listen without judgment, and to remind you of who you are whenever you forget.”
+        </p>
+        <button id="deal-btn" class="deal-btn">Deal?</button>
+      </div>
+    </section>
+
+    <!-- 7. The Scratch Card Surprise -->
+    <section id="surprise">
+      <div class="section-header">
+        <span>One Last Little Secret</span>
+        <h2>Scratch to Reveal 🗺️</h2>
+        <p>Use your finger or cursor to gently scratch away the sage foil below.</p>
+      </div>
+      <div class="scratch-wrapper">
+        <div class="scratch-container" id="scratch-box">
+          <div class="scratch-secret">
+            <h3>A Little Destination Awaits 🌷</h3>
+            <p>Follow the pin when you’re ready for your surprise.</p>
+            <a href="https://maps.app.goo.gl/efieKrPKuaXUwy3X7?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" class="map-link">
+              Open Hidden Location →
+            </a>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. The Final Birthday Message -->
+    <section id="closing">
+      <div class="final-message">
+        <h2>Happy Birthday, Mallaya 🎂</h2>
+        <p>
+          Thank you for bringing so much warmth, honesty, and quiet magic into the lives of the people lucky enough to know you. I hope this year meets you with gentleness, unexpected joy, and everything you’ve been quietly wishing for.
+        </p>
+        <p>
+          Whenever you need a reminder of how deeply you are appreciated, come back to this little garden.
+        </p>
+        <div class="signature">Always cheering for you 🌷</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Letter Reading Modal -->
+  <div class="modal-backdrop" id="letter-modal">
+    <div class="letter-paper">
+      <button class="close-modal" id="close-modal" aria-label="Close letter">&times;</button>
+      <h3 id="modal-title"></h3>
+      <div class="letter-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================
+       1. WELCOME TRANSITION
+       ========================================= */
+    const enterBtn = document.getElementById('enter-btn');
+    const gardenContent = document.getElementById('garden-content');
+
+    enterBtn.addEventListener('click', () => {
+      gardenContent.classList.add('visible');
+      setTimeout(() => {
+        document.getElementById('memories').scrollIntoView({ behavior: 'smooth' });
+        initScratchCard();
+      }, 100);
+    });
+
+    /* =========================================
+       2. BIRTHDAY MELODY (WEB AUDIO API)
+       ========================================= */
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimeout = null;
+
+    const musicBtn = document.getElementById('music-btn');
+    const musicText = document.getElementById('music-text');
+    const musicIcon = document.getElementById('music-icon');
+
+    const notes = [
+      [261.63, 0.35], [261.63, 0.15], [293.66, 0.5], [261.63, 0.5], [349.23, 0.5], [329.63, 0.9],
+      [261.63, 0.35], [261.63, 0.15], [293.66, 0.5], [261.63, 0.5], [392.00, 0.5], [349.23, 0.9],
+      [261.63, 0.35], [261.63, 0.15], [523.25, 0.5], [440.00, 0.5], [349.23, 0.5], [329.63, 0.5], [293.66, 0.9],
+      [466.16, 0.35], [466.16, 0.15], [440.00, 0.5], [349.23, 0.5], [392.00, 0.5], [349.23, 1.0]
+    ];
+
+    function playMusicBoxMelody() {
+      if (!isPlaying) return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      let currentTime = audioCtx.currentTime + 0.05;
+      notes.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, currentTime);
+
+        gain.gain.setValueAtTime(0.001, currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.12, currentTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, currentTime + dur * 1.4);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(currentTime);
+        osc.stop(currentTime + dur * 1.5);
+        currentTime += dur + 0.06;
+      });
+
+      const totalDuration = notes.reduce((acc, [, d]) => acc + d + 0.06, 0) * 1000;
+      melodyTimeout = setTimeout(() => {
+        if (isPlaying) playMusicBoxMelody();
+      }, totalDuration + 800);
+    }
+
+    musicBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        musicBtn.classList.add('playing');
+        musicIcon.textContent = '🎶';
+        musicText.textContent = 'Pause Melody';
+        playMusicBoxMelody();
+      } else {
+        musicBtn.classList.remove('playing');
+        musicIcon.textContent = '🎵';
+        musicText.textContent = 'Play Birthday Melody';
+        clearTimeout(melodyTimeout);
+        if (audioCtx) audioCtx.suspend();
+      }
+    });
+
+    /* =========================================
+       3. FIVE LITTLE LETTERS (CUSTOMIZE TEXT HERE)
+       ========================================= */
+    const lettersData = [
+      {
+        id: 'letter-1',
+        title: '1. A Little Reassurance',
+        body: `Dear Mallaya,\n\nIf today feels heavy or uncertain, take a deep breath and let this remind you: you do not have to have everything figured out right this second.\n\nYou have already made it through every hard day you thought you wouldn't. Give yourself the same grace and patience you so effortlessly give to everyone else.`
+      },
+      {
+        id: 'letter-2',
+        title: '2. Slow Down',
+        body: `Dear Mallaya,\n\nThe world will keep rushing, but you don't have to run at its pace.\n\nDrink your tea while it's still warm. Look at the sky for a minute without checking your phone. Rest isn't something you have to earn—it's part of blooming.`
+      },
+      {
+        id: 'letter-3',
+        title: '3. About Today',
+        body: `Dear Mallaya,\n\nToday is simply a celebration of the fact that you exist—and that the world is genuinely kinder, brighter, and more thoughtful because you're in it.\n\nI hope today brings you small delights, good food, and the quiet certainty that you are deeply loved.`
+      },
+      {
+        id: 'letter-4',
+        title: '4. Begin Again',
+        body: `Dear Mallaya,\n\nWhenever something doesn't go the way you hoped, remember that you are always allowed to start fresh.\n\nNot from scratch—from experience. Every detour has taught you something, and your best chapters are still ahead of you.`
+      },
+      {
+        id: 'letter-5',
+        title: "5. When We're Old",
+        body: `Dear Mallaya,\n\nWhen we're old and our hair has turned silver, I hope we still sit together laughing about the same silly stories, drinking too much tea, and looking back at all the seasons we walked through side by side.\n\nSome friendships are meant to outlast time—ours is one of them.`
+      }
+    ];
+
+    const envelopesContainer = document.getElementById('envelopes-container');
+    const modal = document.getElementById('letter-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const closeModal = document.getElementById('close-modal');
+
+    const openedLetters = JSON.parse(localStorage.getItem('mallaya_opened_letters') || '[]');
+
+    function renderEnvelopes() {
+      envelopesContainer.innerHTML = '';
+      lettersData.forEach((letter) => {
+        const isOpened = openedLetters.includes(letter.id);
+        const card = document.createElement('div');
+        card.className = `envelope-card ${isOpened ? 'opened' : ''}`;
+        card.innerHTML = `
+          <span class="envelope-icon">${isOpened ? '📖' : '💌'}</span>
+          <h3>${letter.title}</h3>
+          <span class="envelope-status">${isOpened ? 'Opened • Click to read again' : 'Tap to open'}</span>
+        `;
+        card.addEventListener('click', () => openLetter(letter));
+        envelopesContainer.appendChild(card);
+      });
+    }
+
+    function openLetter(letter) {
+      modalTitle.textContent = letter.title;
+      modalBody.textContent = letter.body;
+      modal.classList.add('open');
+
+      if (!openedLetters.includes(letter.id)) {
+        openedLetters.push(letter.id);
+        localStorage.setItem('mallaya_opened_letters', JSON.stringify(openedLetters));
+        renderEnvelopes();
+      }
+    }
+
+    closeModal.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    renderEnvelopes();
+
+    /* =========================================
+       4. THE REMINDER JAR (10 UNIQUE PERSISTENT NOTES)
+       ========================================= */
+    const allReminders = [
+      "You make ordinary days feel lighter just by being around.",
+      "Your kindness is never wasted, even when people forget to say thank you.",
+      "You are allowed to take up space and choose what brings you peace.",
+      "Someone out there is smiling today because of something you once said.",
+      "Progress doesn't always look loud; sometimes it's just showing up.",
+      "You have a rare way of making people feel genuinely heard.",
+      "Drink a glass of water and unclench your shoulders right now.",
+      "Even on your quietest days, you are still blooming.",
+      "You don't have to carry everything all by yourself.",
+      "I am endlessly proud of the person you are becoming."
+    ];
+
+    const STORAGE_KEY_JAR = 'mallaya_jar_pulled_v1';
+    let pulledIndices = JSON.parse(localStorage.getItem(STORAGE_KEY_JAR) || '[]');
+
+    const jarBtn = document.getElementById('jar-btn');
+    const jarCount = document.getElementById('jar-count');
+    const activeReminder = document.getElementById('active-reminder');
+    const pastRemindersEl = document.getElementById('past-reminders');
+
+    function updateJarUI() {
+      const remaining = allReminders.length - pulledIndices.length;
+      jarCount.textContent = remaining > 0 ? `${remaining} reminder${remaining === 1 ? '' : 's'} left` : 'All 10 collected 🌷';
+
+      if (pulledIndices.length > 0) {
+        const latestIdx = pulledIndices[pulledIndices.length - 1];
+        activeReminder.textContent = `“${allReminders[latestIdx]}”`;
+
+        pastRemindersEl.innerHTML = '';
+        if (pulledIndices.length > 1) {
+          const heading = document.createElement('p');
+          heading.style.fontSize = '0.82rem';
+          heading.style.color = 'var(--ink-muted)';
+          heading.style.marginTop = '0.5rem';
+          heading.textContent = 'Previously collected reminders:';
+          pastRemindersEl.appendChild(heading);
+
+          pulledIndices.slice(0, -1).reverse().forEach((idx) => {
+            const div = document.createElement('div');
+            div.className = 'past-item';
+            div.textContent = `• ${allReminders[idx]}`;
+            pastRemindersEl.appendChild(div);
+          });
+        }
+      }
+    }
+
+    jarBtn.addEventListener('click', () => {
+      const availableIndices = allReminders
+        .map((_, idx) => idx)
+        .filter((idx) => !pulledIndices.includes(idx));
+
+      if (availableIndices.length === 0) {
+        activeReminder.textContent = "You've opened every single reminder in the jar—keep them close! 🌷";
+        return;
+      }
+
+      const randomPick = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+      pulledIndices.push(randomPick);
+      localStorage.setItem(STORAGE_KEY_JAR, JSON.stringify(pulledIndices));
+      updateJarUI();
+    });
+
+    updateJarUI();
+
+    /* =========================================
+       6. FRIENDSHIP PROMISE ("DEAL?" BUTTON)
+       ========================================= */
+    const dealBtn = document.getElementById('deal-btn');
+    if (localStorage.getItem('mallaya_promise_sealed') === 'true') {
+      dealBtn.textContent = 'Promise Sealed 🤝🌷';
+      dealBtn.classList.add('sealed');
+    }
+
+    dealBtn.addEventListener('click', () => {
+      dealBtn.textContent = 'Promise Sealed 🤝🌷';
+      dealBtn.classList.add('sealed');
+      localStorage.setItem('mallaya_promise_sealed', 'true');
+    });
+
+    /* =========================================
+       7. SCRATCH CARD MECHANIC
+       ========================================= */
+    let scratchInitialized = false;
+
+    function initScratchCard() {
+      if (scratchInitialized) return;
+      const canvas = document.getElementById('scratch-canvas');
+      const box = document.getElementById('scratch-box');
+      if (!canvas || !box.offsetWidth) return;
+
+      scratchInitialized = true;
+      const ctx = canvas.getContext('2d');
+      canvas.width = box.offsetWidth;
+      canvas.height = box.offsetHeight;
+
+      ctx.fillStyle = '#8FA38A';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#FAF6F0';
+      ctx.font = '500 18px "Playfair Display", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Scratch here for a secret 🌷', canvas.width / 2, canvas.height / 2 + 6);
+
+      let isDrawing = false;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function scratch(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const { x, y } = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+      canvas.addEventListener('mousemove', scratch);
+      window.addEventListener('mouseup', () => { isDrawing = false; });
+
+      canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+      canvas.addEventListener('touchmove', scratch, { passive: false });
+      window.addEventListener('touchend', () => { isDrawing = false; });
+    }
+
+    /* =========================================
+       FALLING FLOWER PETALS ANIMATION
+       ========================================= */
+    const petalCanvas = document.getElementById('petal-canvas');
+    const pCtx = petalCanvas.getContext('2d');
+    let petals = [];
+
+    function resizePetalCanvas() {
+      petalCanvas.width = window.innerWidth;
+      petalCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizePetalCanvas);
+    resizePetalCanvas();
+
+    const petalColors = ['rgba(232, 197, 195, 0.65)', 'rgba(212, 163, 160, 0.5)', 'rgba(220, 229, 217, 0.6)'];
+
+    for (let i = 0; i < 24; i++) {
+      petals.push({
+        x: Math.random() * petalCanvas.width,
+        y: Math.random() * petalCanvas.height,
+        size: 6 + Math.random() * 6,
+        speedY: 0.5 + Math.random() * 0.9,
+        speedX: -0.4 + Math.random() * 0.8,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.02,
+        color: petalColors[Math.floor(Math.random() * petalColors.length)]
+      });
+    }
+
+    function animatePetals() {
+      pCtx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
+      petals.forEach((p) => {
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.angle) * 0.3;
+        p.angle += p.spin;
+
+        if (p.y > petalCanvas.height + 10) {
+          p.y = -10;
+          p.x = Math.random() * petalCanvas.width;
+        }
+
+        pCtx.save();
+        pCtx.translate(p.x, p.y);
+        pCtx.rotate(p.angle);
+        pCtx.fillStyle = p.color;
+        pCtx.beginPath();
+        pCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.restore();
+      });
+      requestAnimationFrame(animatePetals);
+    }
+    animatePetals();
+  </script>
+</body>
+</html>
